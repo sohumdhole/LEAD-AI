@@ -1,0 +1,84 @@
+table fact_htmt
+	lineageTag: a95344f8-3ab7-5970-a65a-27cff5e701c9
+
+	measure 'HTMT value' = AVERAGE(fact_htmt[htmt])
+		formatString: 0.000
+		lineageTag: 144c1fad-1df7-577e-bac5-9a2cf0ffe552
+
+	measure 'Highest HTMT' = MAX(fact_htmt[htmt])
+		formatString: 0.000
+		lineageTag: b4de5cd7-c216-5192-82bd-9197dfed59be
+
+	measure 'HTMT pairs' = COUNTROWS(fact_htmt) + 0
+		formatString: 0
+		lineageTag: de694625-b883-5b47-b2b6-3ac7a8e43048
+
+	measure 'Pairs above 0.90' = CALCULATE(COUNTROWS(fact_htmt), fact_htmt[flag] = "3 Above 0.90") + 0
+		formatString: 0
+		lineageTag: 72684bdf-aa9a-5077-826d-15621d3da8c3
+
+	measure 'HTMT performance vs effort expectancy' = CALCULATE(MAX(fact_htmt[htmt]), fact_htmt[pair] = "EE / PE")
+		formatString: 0.000
+		lineageTag: ff447a6a-ce11-55f9-ab71-76863c47ee40
+
+	column study
+		dataType: string
+		lineageTag: 7d3f40f6-a4d6-564f-8ae9-dfce7bf823cc
+		summarizeBy: none
+		sourceColumn: study
+
+		annotation SummarizationSetBy = Automatic
+
+	column pair
+		dataType: string
+		lineageTag: b9f9293b-7b47-518f-8489-f3fbb62b3dfd
+		summarizeBy: none
+		sourceColumn: pair
+
+		annotation SummarizationSetBy = Automatic
+
+	column construct_a
+		dataType: string
+		lineageTag: 5e83705e-46f5-5d5f-b4c9-aba4b7049b5e
+		summarizeBy: none
+		sourceColumn: construct_a
+
+		annotation SummarizationSetBy = Automatic
+
+	column construct_b
+		dataType: string
+		lineageTag: 3c370ebd-8f24-54ae-8187-dc816288ec82
+		summarizeBy: none
+		sourceColumn: construct_b
+
+		annotation SummarizationSetBy = Automatic
+
+	column htmt
+		dataType: double
+		formatString: 0.000
+		lineageTag: 3d2a773d-ec14-50e9-be6d-b73233073d0c
+		summarizeBy: sum
+		sourceColumn: htmt
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag
+		dataType: string
+		lineageTag: dfd5ab79-2dbc-5cd7-8d93-cf7e4dcd1356
+		summarizeBy: none
+		sourceColumn: flag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_htmt = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_htmt.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"study", Text.Type}, {"pair", Text.Type}, {"construct_a", Text.Type}, {"construct_b", Text.Type}, {"htmt", type number}, {"flag", Text.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

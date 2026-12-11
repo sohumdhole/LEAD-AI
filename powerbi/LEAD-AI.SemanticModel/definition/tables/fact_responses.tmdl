@@ -1,0 +1,95 @@
+table fact_responses
+	lineageTag: d0b865a7-a039-52f2-ac61-69410b8e7621
+
+	measure 'Respondents' = DISTINCTCOUNT(fact_responses[respondent_id])
+		formatString: 0
+		lineageTag: 660e51dc-fac2-59f9-9689-1f7351a6bb25
+
+	measure 'Answers' = COUNTROWS(fact_responses)
+		formatString: #,0
+		lineageTag: d9788863-293c-5385-9386-8875893a65bf
+
+	measure 'Mean response' = AVERAGE(fact_responses[response])
+		formatString: 0.00
+		lineageTag: a60834d9-1ea1-5147-a152-fc9b9b2399a6
+
+	measure 'Share answering 4 or 5' = DIVIDE(CALCULATE(COUNTROWS(fact_responses), fact_responses[response] >= 4), COUNTROWS(fact_responses))
+		formatString: 0%
+		lineageTag: 122e5e8f-02b1-528b-b825-64ed25f83fe1
+
+	column study
+		dataType: string
+		lineageTag: 1ee47b26-f2d5-50db-aecb-5f123fd14d54
+		summarizeBy: none
+		sourceColumn: study
+
+		annotation SummarizationSetBy = Automatic
+
+	column respondent_id
+		dataType: string
+		lineageTag: da9fd953-771c-5f86-84c0-29f6e6256c1a
+		summarizeBy: none
+		sourceColumn: respondent_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender_code
+		dataType: string
+		lineageTag: 277fac11-357a-561d-8478-cd54bc9300eb
+		summarizeBy: none
+		sourceColumn: gender_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_group_code
+		dataType: string
+		lineageTag: 6d669dcd-118d-5506-a192-6286d0bba023
+		summarizeBy: none
+		sourceColumn: age_group_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column construct
+		dataType: string
+		lineageTag: 5e4cf0b3-3114-5825-b334-827797541fd4
+		summarizeBy: none
+		sourceColumn: construct
+
+		annotation SummarizationSetBy = Automatic
+
+	column item
+		dataType: string
+		lineageTag: 49c28e51-1aea-5036-ac61-ca2d1f0f961e
+		summarizeBy: none
+		sourceColumn: item
+
+		annotation SummarizationSetBy = Automatic
+
+	column response
+		dataType: int64
+		lineageTag: 87fe666b-87ba-507e-939f-ecf671be8269
+		summarizeBy: sum
+		sourceColumn: response
+
+		annotation SummarizationSetBy = Automatic
+
+	column response_label
+		dataType: string
+		lineageTag: 5e42a471-9cfc-5dfb-b12a-6bee1e840dbe
+		summarizeBy: none
+		sourceColumn: response_label
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_responses = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_responses.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"study", Text.Type}, {"respondent_id", Text.Type}, {"gender_code", Text.Type}, {"age_group_code", Text.Type}, {"construct", Text.Type}, {"item", Text.Type}, {"response", Int64.Type}, {"response_label", Text.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

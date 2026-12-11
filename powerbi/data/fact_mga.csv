@@ -1,0 +1,11 @@
+path,path_short,group_difference,permutation_p,significance
+EAC -> AISE,AI collaboration -> Self-efficacy,0.051847684475585465,0.487,No gender difference
+EAC -> PAU,AI collaboration -> Usefulness,-0.11637349456085944,0.136,No gender difference
+EAC -> APA,AI collaboration -> Positive affect,0.0469196173737258,0.648,No gender difference
+DL -> AISE,Digital leadership -> Self-efficacy,-0.07972778933133187,0.372,No gender difference
+DL -> PAU,Digital leadership -> Usefulness,0.04832336500416709,0.578,No gender difference
+DL -> APA,Digital leadership -> Positive affect,0.04178939023415828,0.706,No gender difference
+AISE -> AIC,Self-efficacy -> Job crafting,-0.0693120623727661,0.417,No gender difference
+PAU -> AIC,Usefulness -> Job crafting,0.12268962522818166,0.18,No gender difference
+APA -> AIC,Positive affect -> Job crafting,0.034375945859711765,0.669,No gender difference
+EAC -> AIC,AI collaboration -> Job crafting,-0.11935162621331244,0.306,No gender difference

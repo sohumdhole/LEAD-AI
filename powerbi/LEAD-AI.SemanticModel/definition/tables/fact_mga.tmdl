@@ -1,0 +1,69 @@
+table fact_mga
+	lineageTag: 309e1c6c-fbe2-548c-b44c-03490242fcf1
+
+	measure 'Group difference' = AVERAGE(fact_mga[group_difference])
+		formatString: +0.000;-0.000;0.000
+		lineageTag: bbb045da-deaf-5ba4-8208-29aafc3c6913
+
+	measure 'Paths differing by gender' = CALCULATE(COUNTROWS(fact_mga), fact_mga[significance] = "Differs by gender") + 0
+		formatString: 0
+		lineageTag: a73af445-585b-5d46-8d58-6e12d22ec705
+
+	measure 'Smallest permutation p' = MIN(fact_mga[permutation_p])
+		formatString: 0.000
+		lineageTag: dcc2268b-d6d4-5fa9-b62d-9835016e7d68
+
+	column path
+		dataType: string
+		lineageTag: 9b8e30aa-83d6-5b91-a60d-85ded56748bf
+		summarizeBy: none
+		sourceColumn: path
+
+		annotation SummarizationSetBy = Automatic
+
+	column path_short
+		dataType: string
+		lineageTag: a0b026b3-9840-5d31-8386-8c64e2234b2f
+		summarizeBy: none
+		sourceColumn: path_short
+
+		annotation SummarizationSetBy = Automatic
+
+	column group_difference
+		dataType: double
+		formatString: 0.000
+		lineageTag: abc11d78-9f90-5dc0-beea-7ed079766b77
+		summarizeBy: sum
+		sourceColumn: group_difference
+
+		annotation SummarizationSetBy = Automatic
+
+	column permutation_p
+		dataType: double
+		formatString: 0.000
+		lineageTag: 1202bf78-0492-5c97-8a80-826c1b2b9f9a
+		summarizeBy: sum
+		sourceColumn: permutation_p
+
+		annotation SummarizationSetBy = Automatic
+
+	column significance
+		dataType: string
+		lineageTag: fde9419a-5693-56ff-aae2-7286d3daacb7
+		summarizeBy: none
+		sourceColumn: significance
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_mga = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_mga.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"path", Text.Type}, {"path_short", Text.Type}, {"group_difference", type number}, {"permutation_p", type number}, {"significance", Text.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,52 @@
+study,pair,construct_a,construct_b,htmt,flag
+Study 1: digital leadership,AISE / EAC,AI self-efficacy,Employee-AI collaboration,0.6293789356527703,1 Below 0.85
+Study 1: digital leadership,PAU / EAC,Perceived AI usefulness,Employee-AI collaboration,0.6296088378149682,1 Below 0.85
+Study 1: digital leadership,PAU / AISE,Perceived AI usefulness,AI self-efficacy,0.5508924857625443,1 Below 0.85
+Study 1: digital leadership,APA / EAC,Activated positive affect,Employee-AI collaboration,0.19056725992762394,1 Below 0.85
+Study 1: digital leadership,APA / AISE,Activated positive affect,AI self-efficacy,0.20204122233402275,1 Below 0.85
+Study 1: digital leadership,APA / PAU,Activated positive affect,Perceived AI usefulness,0.198681387607773,1 Below 0.85
+Study 1: digital leadership,AIC / EAC,AI job crafting,Employee-AI collaboration,0.6710734974097253,1 Below 0.85
+Study 1: digital leadership,AIC / AISE,AI job crafting,AI self-efficacy,0.7250053208805716,1 Below 0.85
+Study 1: digital leadership,AIC / PAU,AI job crafting,Perceived AI usefulness,0.6664387675786423,1 Below 0.85
+Study 1: digital leadership,AIC / APA,AI job crafting,Activated positive affect,0.3198575959201428,1 Below 0.85
+Study 1: digital leadership,DL / EAC,Digital leadership,Employee-AI collaboration,0.2113031324236369,1 Below 0.85
+Study 1: digital leadership,DL / AISE,Digital leadership,AI self-efficacy,0.2890216511177466,1 Below 0.85
+Study 1: digital leadership,DL / PAU,Digital leadership,Perceived AI usefulness,0.27791861953083485,1 Below 0.85
+Study 1: digital leadership,DL / APA,Digital leadership,Activated positive affect,0.09330430684259669,1 Below 0.85
+Study 1: digital leadership,DL / AIC,Digital leadership,AI job crafting,0.2843415264215848,1 Below 0.85
+Study 2: AI manager acceptance,EE / PE,Effort expectancy,Performance expectancy,0.9980239811274648,3 Above 0.90
+Study 2: AI manager acceptance,SI / PE,Social influence,Performance expectancy,0.6367455891897265,1 Below 0.85
+Study 2: AI manager acceptance,SI / EE,Social influence,Effort expectancy,0.7311147943576123,1 Below 0.85
+Study 2: AI manager acceptance,FC / PE,Facilitating conditions,Performance expectancy,0.7259431322811926,1 Below 0.85
+Study 2: AI manager acceptance,FC / EE,Facilitating conditions,Effort expectancy,0.8287077249127555,1 Below 0.85
+Study 2: AI manager acceptance,FC / SI,Facilitating conditions,Social influence,0.757915754580015,1 Below 0.85
+Study 2: AI manager acceptance,HM / PE,Hedonic motivation,Performance expectancy,0.7688797329969301,1 Below 0.85
+Study 2: AI manager acceptance,HM / EE,Hedonic motivation,Effort expectancy,0.9244206351293832,3 Above 0.90
+Study 2: AI manager acceptance,HM / SI,Hedonic motivation,Social influence,0.7362381178028946,1 Below 0.85
+Study 2: AI manager acceptance,HM / FC,Hedonic motivation,Facilitating conditions,0.8172118834683244,1 Below 0.85
+Study 2: AI manager acceptance,PV / PE,Price value,Performance expectancy,0.6716739225752006,1 Below 0.85
+Study 2: AI manager acceptance,PV / EE,Price value,Effort expectancy,0.7636968351436075,1 Below 0.85
+Study 2: AI manager acceptance,PV / SI,Price value,Social influence,0.6640904542330937,1 Below 0.85
+Study 2: AI manager acceptance,PV / FC,Price value,Facilitating conditions,0.7011826463055371,1 Below 0.85
+Study 2: AI manager acceptance,PV / HM,Price value,Hedonic motivation,0.730384157616627,1 Below 0.85
+Study 2: AI manager acceptance,HAB / PE,Habit,Performance expectancy,0.5723808843915864,1 Below 0.85
+Study 2: AI manager acceptance,HAB / EE,Habit,Effort expectancy,0.6307047793355156,1 Below 0.85
+Study 2: AI manager acceptance,HAB / SI,Habit,Social influence,0.5377005968025901,1 Below 0.85
+Study 2: AI manager acceptance,HAB / FC,Habit,Facilitating conditions,0.5343385082799382,1 Below 0.85
+Study 2: AI manager acceptance,HAB / HM,Habit,Hedonic motivation,0.6093430567812623,1 Below 0.85
+Study 2: AI manager acceptance,HAB / PV,Habit,Price value,0.5572855709530633,1 Below 0.85
+Study 2: AI manager acceptance,BI / PE,Behavioural intention,Performance expectancy,0.7215196463094675,1 Below 0.85
+Study 2: AI manager acceptance,BI / EE,Behavioural intention,Effort expectancy,0.774016500546197,1 Below 0.85
+Study 2: AI manager acceptance,BI / SI,Behavioural intention,Social influence,0.573444991397114,1 Below 0.85
+Study 2: AI manager acceptance,BI / FC,Behavioural intention,Facilitating conditions,0.6984385172270291,1 Below 0.85
+Study 2: AI manager acceptance,BI / HM,Behavioural intention,Hedonic motivation,0.7379792652175864,1 Below 0.85
+Study 2: AI manager acceptance,BI / PV,Behavioural intention,Price value,0.6190645579500859,1 Below 0.85
+Study 2: AI manager acceptance,BI / HAB,Behavioural intention,Habit,0.6560744575369004,1 Below 0.85
+Study 2: AI manager acceptance,UB / PE,Use behaviour,Performance expectancy,0.6819253336653719,1 Below 0.85
+Study 2: AI manager acceptance,UB / EE,Use behaviour,Effort expectancy,0.7695320864637457,1 Below 0.85
+Study 2: AI manager acceptance,UB / SI,Use behaviour,Social influence,0.6373466213477206,1 Below 0.85
+Study 2: AI manager acceptance,UB / FC,Use behaviour,Facilitating conditions,0.6915789874494819,1 Below 0.85
+Study 2: AI manager acceptance,UB / HM,Use behaviour,Hedonic motivation,0.8044405059749218,1 Below 0.85
+Study 2: AI manager acceptance,UB / PV,Use behaviour,Price value,0.654189497236188,1 Below 0.85
+Study 2: AI manager acceptance,UB / HAB,Use behaviour,Habit,0.7093740351550673,1 Below 0.85
+Study 2: AI manager acceptance,UB / BI,Use behaviour,Behavioural intention,0.8780917139190801,2 Between 0.85 and 0.90

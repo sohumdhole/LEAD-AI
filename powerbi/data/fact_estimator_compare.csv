@@ -1,0 +1,11 @@
+path,path_short,pls_sem,cb_sem
+Employee-AI collaboration -> AI self-efficacy,AI collaboration -> Self-efficacy,0.5211848433184033,0.6036514178492257
+Employee-AI collaboration -> Perceived AI usefulness,AI collaboration -> Usefulness,0.5311248840183116,0.6085304757931416
+Employee-AI collaboration -> Activated positive affect,AI collaboration -> Positive affect,0.1607619652766144,0.20097964609079122
+Digital leadership -> AI self-efficacy,Digital leadership -> Self-efficacy,0.1589293190675527,0.170338040515673
+Digital leadership -> Perceived AI usefulness,Digital leadership -> Usefulness,0.14856770258085786,0.1534214606707266
+Digital leadership -> Activated positive affect,Digital leadership -> Positive affect,0.055591325251339786,0.061402563676440904
+AI self-efficacy -> AI job crafting,Self-efficacy -> Job crafting,0.3532760787605078,0.42032624007555447
+Perceived AI usefulness -> AI job crafting,Usefulness -> Job crafting,0.2670879273837494,0.30371335520665493
+Activated positive affect -> AI job crafting,Positive affect -> Job crafting,0.1318436179247796,0.14727774699429744
+Employee-AI collaboration -> AI job crafting,AI collaboration -> Job crafting,0.23461496055033312,0.19482165960343834

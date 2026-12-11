@@ -1,0 +1,65 @@
+table fact_necessity
+	lineageTag: 8caba49c-24ea-5e84-8076-170784495e6f
+
+	measure 'Necessity consistency' = AVERAGE(fact_necessity[consistency])
+		formatString: 0.000
+		lineageTag: 66f45f64-2499-5c10-bf12-1a43f792e3ed
+
+	measure 'Necessity coverage' = AVERAGE(fact_necessity[coverage])
+		formatString: 0.000
+		lineageTag: a8d835ea-415e-543f-964c-fca9527eb96a
+
+	column condition
+		dataType: string
+		lineageTag: d5628a46-7237-56aa-909a-817d8f4f4be8
+		summarizeBy: none
+		sourceColumn: condition
+
+		annotation SummarizationSetBy = Automatic
+
+	column consistency
+		dataType: double
+		formatString: 0.000
+		lineageTag: dae17102-fc57-513a-adef-ea04c7c12f54
+		summarizeBy: sum
+		sourceColumn: consistency
+
+		annotation SummarizationSetBy = Automatic
+
+	column coverage
+		dataType: double
+		formatString: 0.000
+		lineageTag: c00a5dc0-1143-5218-87b9-a51018aecfae
+		summarizeBy: sum
+		sourceColumn: coverage
+
+		annotation SummarizationSetBy = Automatic
+
+	column outcome
+		dataType: string
+		lineageTag: 0da07bcb-04dd-58b6-8be0-2669af5ff229
+		summarizeBy: none
+		sourceColumn: outcome
+
+		annotation SummarizationSetBy = Automatic
+
+	column condition_label
+		dataType: string
+		lineageTag: c7c911b0-0035-5b79-b4ed-af9c259ed578
+		summarizeBy: none
+		sourceColumn: condition_label
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_necessity = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_necessity.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"condition", Text.Type}, {"consistency", type number}, {"coverage", type number}, {"outcome", Text.Type}, {"condition_label", Text.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

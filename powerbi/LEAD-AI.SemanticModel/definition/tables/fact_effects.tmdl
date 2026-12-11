@@ -1,0 +1,155 @@
+table fact_effects
+	lineageTag: 92364b13-9625-5ca0-b29a-3fb5e09c3b06
+
+	measure 'Effect estimate' = AVERAGE(fact_effects[estimate])
+		formatString: +0.000;-0.000;0.000
+		lineageTag: 4fc20f1a-ac5a-5723-80ca-2bb92a79b9ec
+
+	measure 'CI lower' = AVERAGE(fact_effects[ci_low])
+		formatString: +0.000;-0.000;0.000
+		lineageTag: fbe697fb-d7c2-53e0-82ac-8175f2488f24
+
+	measure 'CI upper' = AVERAGE(fact_effects[ci_high])
+		formatString: +0.000;-0.000;0.000
+		lineageTag: f6528f97-9d61-5116-bf65-74d54fbe5819
+
+	measure 'Bootstrap p' = AVERAGE(fact_effects[p_boot])
+		formatString: 0.000
+		lineageTag: 4e6a998b-eaef-536e-9372-150298a351fb
+
+	measure 'Significant effects' = CALCULATE(COUNTROWS(fact_effects), fact_effects[significance] = "Significant") + 0
+		formatString: 0
+		lineageTag: 22507ad2-99c7-5c09-a1a8-6d3a08859128
+
+	measure 'Indirect effect (Study 1)' = CALCULATE(AVERAGE(fact_effects[estimate]), fact_effects[effect_type] = "2 Indirect effect", fact_effects[study] = "Study 1: digital leadership")
+		formatString: +0.000;-0.000;0.000
+		lineageTag: dfffe405-5e80-5b82-97af-652eaef61ba4
+
+	measure 'Path (Study 1)' = CALCULATE(AVERAGE(fact_effects[estimate]), fact_effects[effect_type] = "1 Direct path", fact_effects[study] = "Study 1: digital leadership")
+		formatString: +0.000;-0.000;0.000
+		lineageTag: a641788d-5a6b-5316-8829-ed43d51007c3
+
+	measure 'Path to intention' = CALCULATE(AVERAGE(fact_effects[estimate]), fact_effects[effect_type] = "1 Direct path", fact_effects[target] = "Behavioural intention")
+		formatString: +0.000;-0.000;0.000
+		lineageTag: f228ff57-7a42-5dc8-b8ab-8d6a3351a2d6
+
+	measure 'Indirect effect on use' = CALCULATE(AVERAGE(fact_effects[estimate]), fact_effects[effect_type] = "2 Indirect effect", fact_effects[study] = "Study 2: AI manager acceptance")
+		formatString: +0.000;-0.000;0.000
+		lineageTag: 97324154-eee8-58f6-9761-f8033857451d
+
+	measure 'Total indirect effect' = CALCULATE(AVERAGE(fact_effects[estimate]), fact_effects[effect] = "Total indirect")
+		formatString: +0.000;-0.000;0.000
+		lineageTag: a731825d-e229-50f9-a621-19946b391f83
+
+	measure 'Direct effect' = CALCULATE(AVERAGE(fact_effects[estimate]), fact_effects[effect] = "Direct")
+		formatString: +0.000;-0.000;0.000
+		lineageTag: b290d13e-35cb-51f3-a79b-0692c6d4240d
+
+	measure 'Total effect' = CALCULATE(AVERAGE(fact_effects[estimate]), fact_effects[effect] = "Total effect")
+		formatString: +0.000;-0.000;0.000
+		lineageTag: 8cffbd10-055d-5b6a-9752-02511415e168
+
+	column study
+		dataType: string
+		lineageTag: 7cadd2e7-a6d0-5795-a6c5-9fc9f7f17cee
+		summarizeBy: none
+		sourceColumn: study
+
+		annotation SummarizationSetBy = Automatic
+
+	column effect_type
+		dataType: string
+		lineageTag: 804393ef-4c84-566b-8699-67e6bc38ce93
+		summarizeBy: none
+		sourceColumn: effect_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column effect
+		dataType: string
+		lineageTag: 64b02a47-12b4-523c-81e1-23694ada69c2
+		summarizeBy: none
+		sourceColumn: effect
+
+		annotation SummarizationSetBy = Automatic
+
+	column effect_short
+		dataType: string
+		lineageTag: f92a37f8-2f06-593e-bab8-938ac7643838
+		summarizeBy: none
+		sourceColumn: effect_short
+
+		annotation SummarizationSetBy = Automatic
+
+	column source
+		dataType: string
+		lineageTag: 8c9ee38e-7817-5b9e-9abd-ee639b9c9cf9
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = Automatic
+
+	column target
+		dataType: string
+		lineageTag: c25628a3-8b6e-5cc7-aa76-de03fe4b3849
+		summarizeBy: none
+		sourceColumn: target
+
+		annotation SummarizationSetBy = Automatic
+
+	column estimate
+		dataType: double
+		formatString: 0.000
+		lineageTag: 5b46c94d-2fb0-54be-bbe8-cacbf3ab1d59
+		summarizeBy: sum
+		sourceColumn: estimate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ci_low
+		dataType: double
+		formatString: 0.000
+		lineageTag: d7259d47-2320-5ee6-8b96-3a0ea695a0f5
+		summarizeBy: sum
+		sourceColumn: ci_low
+
+		annotation SummarizationSetBy = Automatic
+
+	column ci_high
+		dataType: double
+		formatString: 0.000
+		lineageTag: 7bc33fee-720b-5751-87a5-5f9ba515fa3a
+		summarizeBy: sum
+		sourceColumn: ci_high
+
+		annotation SummarizationSetBy = Automatic
+
+	column p_boot
+		dataType: double
+		formatString: 0.000
+		lineageTag: b2fe7701-a292-5ae9-bfe6-a949bbbc2f21
+		summarizeBy: sum
+		sourceColumn: p_boot
+
+		annotation SummarizationSetBy = Automatic
+
+	column significance
+		dataType: string
+		lineageTag: d235aaf3-7592-5c1c-96a1-046be324f9da
+		summarizeBy: none
+		sourceColumn: significance
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_effects = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_effects.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"study", Text.Type}, {"effect_type", Text.Type}, {"effect", Text.Type}, {"effect_short", Text.Type}, {"source", Text.Type}, {"target", Text.Type}, {"estimate", type number}, {"ci_low", type number}, {"ci_high", type number}, {"p_boot", type number}, {"significance", Text.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

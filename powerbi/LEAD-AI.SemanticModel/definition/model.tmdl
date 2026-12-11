@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+ref table dim_study
+ref table fact_effects
+ref table fact_measurement
+ref table fact_htmt
+ref table fact_conditional
+ref table fact_modmed
+ref table fact_jn
+ref table fact_micom
+ref table fact_mga
+ref table fact_estimator_compare
+ref table fact_cbsem_models
+ref table fact_plspredict
+ref table fact_fsqca_solutions
+ref table fact_truth_table
+ref table fact_necessity
+ref table fact_responses
+
+ref expression DataFolder
+

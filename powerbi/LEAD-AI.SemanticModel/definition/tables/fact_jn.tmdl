@@ -1,0 +1,78 @@
+table fact_jn
+	lineageTag: d2a8f1eb-1215-5132-a04d-5fe1134bd143
+
+	measure 'Conditional effect' = AVERAGE(fact_jn[effect])
+		formatString: +0.000;-0.000;0.000
+		lineageTag: fd4b9bd0-803c-5fc0-9969-e0867aed58fb
+
+	measure 'JN lower bound' = AVERAGE(fact_jn[ci_low])
+		formatString: +0.000;-0.000;0.000
+		lineageTag: 8f2864bf-3f71-5828-9ad3-8d14a6424ab4
+
+	measure 'JN upper bound' = AVERAGE(fact_jn[ci_high])
+		formatString: +0.000;-0.000;0.000
+		lineageTag: 39595fcd-e2d9-5229-a5ca-3878ce218c4e
+
+	column pathway
+		dataType: string
+		lineageTag: 1bd9a48e-f62b-5201-8bf5-73d1b462281b
+		summarizeBy: none
+		sourceColumn: pathway
+
+		annotation SummarizationSetBy = Automatic
+
+	column digital_leadership_sd
+		dataType: double
+		formatString: 0.000
+		lineageTag: 1653ea64-03fe-5598-8296-6fe6e3e1d7bb
+		summarizeBy: none
+		sourceColumn: digital_leadership_sd
+
+		annotation SummarizationSetBy = Automatic
+
+	column effect
+		dataType: string
+		lineageTag: fbaab76a-824c-551e-a77a-460326319a4c
+		summarizeBy: none
+		sourceColumn: effect
+
+		annotation SummarizationSetBy = Automatic
+
+	column ci_low
+		dataType: double
+		formatString: 0.000
+		lineageTag: 692781c4-c6f3-5001-8a6a-1e804c1cad6a
+		summarizeBy: sum
+		sourceColumn: ci_low
+
+		annotation SummarizationSetBy = Automatic
+
+	column ci_high
+		dataType: double
+		formatString: 0.000
+		lineageTag: 55b40924-c789-5263-b7fe-f531f82cb5d9
+		summarizeBy: sum
+		sourceColumn: ci_high
+
+		annotation SummarizationSetBy = Automatic
+
+	column significance
+		dataType: string
+		lineageTag: 91054dca-e5b6-5a69-afa4-9bedc69a67ba
+		summarizeBy: none
+		sourceColumn: significance
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_jn = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_jn.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"pathway", Text.Type}, {"digital_leadership_sd", type number}, {"effect", Text.Type}, {"ci_low", type number}, {"ci_high", type number}, {"significance", Text.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

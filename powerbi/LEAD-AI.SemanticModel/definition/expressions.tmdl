@@ -1,0 +1,5 @@
+expression DataFolder = "C:\Users\Sohum\OneDrive\Documents\LEAD-AI\powerbi\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: bdb11040-bbd5-51e7-bd3b-590d0b531789
+
+	annotation PBI_ResultType = Text
+

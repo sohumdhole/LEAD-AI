@@ -1,0 +1,20 @@
+relationship 4a37dc99-a4c3-5c6b-888a-511d62fe8a38
+	fromColumn: fact_effects.study
+	toColumn: dim_study.study
+
+relationship 4d92665b-768c-5909-b7d5-6a3309af929f
+	fromColumn: fact_measurement.study
+	toColumn: dim_study.study
+
+relationship 66caa960-4bc8-523d-9257-903003375bd9
+	fromColumn: fact_htmt.study
+	toColumn: dim_study.study
+
+relationship b92807a1-4327-58e2-b9a7-0b5d577fa14c
+	fromColumn: fact_plspredict.study
+	toColumn: dim_study.study
+
+relationship 6abe89c3-d202-50b8-a742-897d45ae689b
+	fromColumn: fact_responses.study
+	toColumn: dim_study.study
+

@@ -1,0 +1,137 @@
+table fact_truth_table
+	lineageTag: f0595fac-bc63-5330-a392-4e133f76c684
+
+	measure 'Cases' = SUM(fact_truth_table[n])
+		formatString: 0
+		lineageTag: 412c88a0-072e-5a4c-a4f6-f05887c87bca
+
+	measure 'Row consistency' = AVERAGE(fact_truth_table[raw_consistency])
+		formatString: 0.000
+		lineageTag: 1bd3d191-b243-5d78-aca4-bdade7f0f5bc
+
+	measure 'PRI value' = AVERAGE(fact_truth_table[pri])
+		formatString: 0.000
+		lineageTag: 2d7eae8e-c9e5-5aa7-869b-96beaa7b3942
+
+	measure 'Sufficient rows' = CALCULATE(COUNTROWS(fact_truth_table), fact_truth_table[sufficient] = "Sufficient") + 0
+		formatString: 0
+		lineageTag: d811c4a1-9921-570c-a36e-ff48bbd03f2d
+
+	column outcome
+		dataType: string
+		lineageTag: 1e058b39-9001-5f46-bba4-a240ea8ec97d
+		summarizeBy: none
+		sourceColumn: outcome
+
+		annotation SummarizationSetBy = Automatic
+
+	column configuration
+		dataType: string
+		lineageTag: 0347db81-6483-5256-b543-c09454f7af35
+		summarizeBy: none
+		sourceColumn: configuration
+
+		annotation SummarizationSetBy = Automatic
+
+	column n
+		dataType: int64
+		lineageTag: 7c27a179-ec07-5db6-bc99-df12089a1ca1
+		summarizeBy: sum
+		sourceColumn: n
+
+		annotation SummarizationSetBy = Automatic
+
+	column raw_consistency
+		dataType: double
+		formatString: 0.000
+		lineageTag: 4d0c0a6e-0feb-5067-bd05-808e921bdc71
+		summarizeBy: sum
+		sourceColumn: raw_consistency
+
+		annotation SummarizationSetBy = Automatic
+
+	column pri
+		dataType: double
+		formatString: 0.000
+		lineageTag: 0db7359b-b501-55f3-b140-ab5b40daf997
+		summarizeBy: sum
+		sourceColumn: pri
+
+		annotation SummarizationSetBy = Automatic
+
+	column sufficient
+		dataType: string
+		lineageTag: 6b48d5f9-3868-50aa-b3a0-a3d922798b6c
+		summarizeBy: none
+		sourceColumn: sufficient
+
+		annotation SummarizationSetBy = Automatic
+
+	column PE
+		dataType: int64
+		lineageTag: cc68db28-1407-55c7-b265-75d00eedfcad
+		summarizeBy: none
+		sourceColumn: PE
+
+		annotation SummarizationSetBy = Automatic
+
+	column EE
+		dataType: int64
+		lineageTag: ef218ff0-9a8c-5720-a00f-d2a9fefc54b3
+		summarizeBy: none
+		sourceColumn: EE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SI
+		dataType: int64
+		lineageTag: 9998b4a2-0e8d-5e2d-ad41-25556364e9ae
+		summarizeBy: none
+		sourceColumn: SI
+
+		annotation SummarizationSetBy = Automatic
+
+	column FC
+		dataType: int64
+		lineageTag: 7bda9b1b-d3c1-5618-afc2-8c2ed1cdb8a7
+		summarizeBy: none
+		sourceColumn: FC
+
+		annotation SummarizationSetBy = Automatic
+
+	column HM
+		dataType: int64
+		lineageTag: 5006b603-d802-573c-a611-873abc4c09a3
+		summarizeBy: none
+		sourceColumn: HM
+
+		annotation SummarizationSetBy = Automatic
+
+	column PV
+		dataType: int64
+		lineageTag: 75269864-f0dd-5746-99f4-a508ea59d9d6
+		summarizeBy: none
+		sourceColumn: PV
+
+		annotation SummarizationSetBy = Automatic
+
+	column HAB
+		dataType: int64
+		lineageTag: 5e69dd85-f58a-563d-a0ed-cde6818d1eb4
+		summarizeBy: none
+		sourceColumn: HAB
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_truth_table = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_truth_table.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"outcome", Text.Type}, {"configuration", Text.Type}, {"n", Int64.Type}, {"raw_consistency", type number}, {"pri", type number}, {"sufficient", Text.Type}, {"PE", Int64.Type}, {"EE", Int64.Type}, {"SI", Int64.Type}, {"FC", Int64.Type}, {"HM", Int64.Type}, {"PV", Int64.Type}, {"HAB", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

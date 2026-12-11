@@ -1,0 +1,16 @@
+{
+  "name": "LEAD-AI",
+  "dataColors": [
+    "#1F5FA6",
+    "#C2410C",
+    "#2A9D8F",
+    "#D98E04",
+    "#6D28D9",
+    "#9F1239",
+    "#0B6E99",
+    "#334155"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1F2937",
+  "tableAccent": "#1F3B73"
+}

@@ -1,0 +1,116 @@
+table fact_fsqca_solutions
+	lineageTag: 3709cecc-ca19-5d27-bfe6-6f624baf01d5
+
+	measure 'Raw consistency' = AVERAGE(fact_fsqca_solutions[raw_consistency])
+		formatString: 0.000
+		lineageTag: 8b5295d0-bdd9-5adf-963c-19e29628c823
+
+	measure 'Raw coverage' = AVERAGE(fact_fsqca_solutions[raw_coverage])
+		formatString: 0.000
+		lineageTag: 68bf0f95-84e4-5b82-b1d9-dd597e74c1a9
+
+	measure 'Unique coverage' = AVERAGE(fact_fsqca_solutions[unique_coverage])
+		formatString: 0.000
+		lineageTag: dc175789-b494-587a-ace9-c2a7b0e67687
+
+	measure 'Acceptance recipe consistency' = CALCULATE(MAX(fact_fsqca_solutions[solution_consistency]), fact_fsqca_solutions[outcome] = "High intention", fact_fsqca_solutions[solution] = "Complex")
+		formatString: 0.000
+		lineageTag: fff2cf28-26db-5fc9-8203-4bfe49947fd2
+
+	measure 'Acceptance recipe coverage' = CALCULATE(MAX(fact_fsqca_solutions[solution_coverage]), fact_fsqca_solutions[outcome] = "High intention", fact_fsqca_solutions[solution] = "Complex")
+		formatString: 0.000
+		lineageTag: 46b9c87a-a556-58ba-abfb-bd3e56c58cd2
+
+	measure 'Rejection recipes coverage' = CALCULATE(MAX(fact_fsqca_solutions[solution_coverage]), fact_fsqca_solutions[outcome] = "Low intention", fact_fsqca_solutions[solution] = "Parsimonious")
+		formatString: 0.000
+		lineageTag: 8e5d1cc7-79f3-5484-87d5-5b5fdff039f8
+
+	column outcome
+		dataType: string
+		lineageTag: b4de2777-da15-5e9f-9bf8-2cc4f57c577b
+		summarizeBy: none
+		sourceColumn: outcome
+
+		annotation SummarizationSetBy = Automatic
+
+	column solution
+		dataType: string
+		lineageTag: 41f81b9c-a9fe-582a-9294-ce4858552cb9
+		summarizeBy: none
+		sourceColumn: solution
+
+		annotation SummarizationSetBy = Automatic
+
+	column configuration
+		dataType: string
+		lineageTag: d776174f-036a-5511-a2d7-834726c68d1a
+		summarizeBy: none
+		sourceColumn: configuration
+
+		annotation SummarizationSetBy = Automatic
+
+	column core_conditions
+		dataType: string
+		lineageTag: 9e485aef-2311-54a9-8a30-ba6bc8e734f3
+		summarizeBy: none
+		sourceColumn: core_conditions
+
+		annotation SummarizationSetBy = Automatic
+
+	column raw_consistency
+		dataType: double
+		formatString: 0.000
+		lineageTag: f87d1990-2a06-57cd-8c8a-5975c110763c
+		summarizeBy: sum
+		sourceColumn: raw_consistency
+
+		annotation SummarizationSetBy = Automatic
+
+	column raw_coverage
+		dataType: double
+		formatString: 0.000
+		lineageTag: 6163160c-ea0d-5298-939e-ac0ee1bea863
+		summarizeBy: sum
+		sourceColumn: raw_coverage
+
+		annotation SummarizationSetBy = Automatic
+
+	column unique_coverage
+		dataType: double
+		formatString: 0.000
+		lineageTag: bd3fb793-9862-5132-9f4e-1413fd935c10
+		summarizeBy: sum
+		sourceColumn: unique_coverage
+
+		annotation SummarizationSetBy = Automatic
+
+	column solution_consistency
+		dataType: double
+		formatString: 0.000
+		lineageTag: 31f2d622-04cc-5ee9-bdbf-8f95609ca953
+		summarizeBy: sum
+		sourceColumn: solution_consistency
+
+		annotation SummarizationSetBy = Automatic
+
+	column solution_coverage
+		dataType: double
+		formatString: 0.000
+		lineageTag: 8936d830-58da-5238-9e81-fcc5bece57f0
+		summarizeBy: sum
+		sourceColumn: solution_coverage
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_fsqca_solutions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_fsqca_solutions.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"outcome", Text.Type}, {"solution", Text.Type}, {"configuration", Text.Type}, {"core_conditions", Text.Type}, {"raw_consistency", type number}, {"raw_coverage", type number}, {"unique_coverage", type number}, {"solution_consistency", type number}, {"solution_coverage", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

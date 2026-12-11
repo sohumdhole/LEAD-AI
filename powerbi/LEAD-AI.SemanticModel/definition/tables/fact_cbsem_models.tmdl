@@ -1,0 +1,105 @@
+table fact_cbsem_models
+	lineageTag: 509e2199-81d7-5b16-b6ee-44184fddf5a3
+
+	measure 'CFI value' = AVERAGE(fact_cbsem_models[cfi])
+		formatString: 0.000
+		lineageTag: db5f756c-aa9e-50a4-8465-80fa8e229b5f
+
+	measure 'TLI value' = AVERAGE(fact_cbsem_models[tli])
+		formatString: 0.000
+		lineageTag: 7a0e3cb2-cee5-569f-bfa2-86898a910173
+
+	measure 'RMSEA value' = AVERAGE(fact_cbsem_models[rmsea])
+		formatString: 0.000
+		lineageTag: df6ea713-24c2-5c77-8f57-cdc8a59a78a7
+
+	measure 'Chi-square per df' = AVERAGE(fact_cbsem_models[chi2_per_df])
+		formatString: 0.00
+		lineageTag: bb4af55e-a5dc-5419-ab41-abf9fb79fba8
+
+	measure 'CFI of measurement model' = CALCULATE(MAX(fact_cbsem_models[cfi]), fact_cbsem_models[model] = "1 Measurement model (CFA)")
+		formatString: 0.000
+		lineageTag: 3f786386-bd4e-5723-939a-561e06c1bda7
+
+	column model
+		dataType: string
+		lineageTag: b3be90da-1887-566e-83d9-6cb97b47cd48
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = Automatic
+
+	column chi2
+		dataType: double
+		formatString: 0.000
+		lineageTag: d4917e62-907f-5552-9063-921ad5cd72f0
+		summarizeBy: sum
+		sourceColumn: chi2
+
+		annotation SummarizationSetBy = Automatic
+
+	column dof
+		dataType: int64
+		lineageTag: cdc659a2-1b26-5a83-ad61-8207de7686c7
+		summarizeBy: none
+		sourceColumn: dof
+
+		annotation SummarizationSetBy = Automatic
+
+	column chi2_per_df
+		dataType: double
+		formatString: 0.000
+		lineageTag: 72cfacb2-8ac4-542e-ae8d-0166ea245e25
+		summarizeBy: sum
+		sourceColumn: chi2_per_df
+
+		annotation SummarizationSetBy = Automatic
+
+	column cfi
+		dataType: double
+		formatString: 0.000
+		lineageTag: 0d7fccec-6f75-55d3-be75-a9ae64ece49a
+		summarizeBy: sum
+		sourceColumn: cfi
+
+		annotation SummarizationSetBy = Automatic
+
+	column tli
+		dataType: double
+		formatString: 0.000
+		lineageTag: 30044294-5119-5493-be6b-ee7bb3b6c67e
+		summarizeBy: sum
+		sourceColumn: tli
+
+		annotation SummarizationSetBy = Automatic
+
+	column rmsea
+		dataType: double
+		formatString: 0.000
+		lineageTag: c768e560-2182-58bf-9549-967db47b6694
+		summarizeBy: sum
+		sourceColumn: rmsea
+
+		annotation SummarizationSetBy = Automatic
+
+	column bic
+		dataType: double
+		formatString: 0.000
+		lineageTag: 4399bd01-92ec-5c6d-b83a-43c03ebac410
+		summarizeBy: sum
+		sourceColumn: bic
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_cbsem_models = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_cbsem_models.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"model", Text.Type}, {"chi2", type number}, {"dof", Int64.Type}, {"chi2_per_df", type number}, {"cfi", type number}, {"tli", type number}, {"rmsea", type number}, {"bic", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

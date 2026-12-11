@@ -1,0 +1,57 @@
+table fact_estimator_compare
+	lineageTag: c25a36db-1847-5707-b3e2-1162df6dd7c8
+
+	measure 'PLS-SEM estimate' = AVERAGE(fact_estimator_compare[pls_sem])
+		formatString: +0.000;-0.000;0.000
+		lineageTag: c7150f01-f6d0-5583-ae1c-91909e0c912c
+
+	measure 'CB-SEM estimate' = AVERAGE(fact_estimator_compare[cb_sem])
+		formatString: +0.000;-0.000;0.000
+		lineageTag: 4dc70522-5dc9-5a63-9ae5-bb01a12dda79
+
+	column path
+		dataType: string
+		lineageTag: ae92b61d-2782-5f4e-a339-f2bcc3ef9549
+		summarizeBy: none
+		sourceColumn: path
+
+		annotation SummarizationSetBy = Automatic
+
+	column path_short
+		dataType: string
+		lineageTag: 71255322-2c48-54fe-82ac-eb661f7ce7a1
+		summarizeBy: none
+		sourceColumn: path_short
+
+		annotation SummarizationSetBy = Automatic
+
+	column pls_sem
+		dataType: double
+		formatString: 0.000
+		lineageTag: 0836113a-cd32-5868-bd90-e4f157971ec0
+		summarizeBy: sum
+		sourceColumn: pls_sem
+
+		annotation SummarizationSetBy = Automatic
+
+	column cb_sem
+		dataType: double
+		formatString: 0.000
+		lineageTag: 02827915-bc34-5287-a622-d59abf6dc6e4
+		summarizeBy: sum
+		sourceColumn: cb_sem
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_estimator_compare = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_estimator_compare.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"path", Text.Type}, {"path_short", Text.Type}, {"pls_sem", type number}, {"cb_sem", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

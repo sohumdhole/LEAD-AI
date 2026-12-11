@@ -1,0 +1,82 @@
+table fact_micom
+	lineageTag: 8b1ab5fa-d53b-5e57-a249-7989ce682b90
+
+	measure 'Constructs fully invariant' = COUNTROWS(FILTER(fact_micom, fact_micom[compositional_invariance] = "Yes" && fact_micom[equal_means] = "Yes" && fact_micom[equal_variances] = "Yes")) + 0
+		formatString: 0
+		lineageTag: db3f3ea2-7ccf-51c6-ae60-206a3e10a23d
+
+	measure 'Compositional correlation' = AVERAGE(fact_micom[compositional_c])
+		formatString: 0.0000
+		lineageTag: 5f959901-36bc-596b-b4f9-b9497926841e
+
+	column construct
+		dataType: string
+		lineageTag: 18c54e99-be13-59b7-9589-cb7c623d3fb8
+		summarizeBy: none
+		sourceColumn: construct
+
+		annotation SummarizationSetBy = Automatic
+
+	column compositional_c
+		dataType: double
+		formatString: 0.000
+		lineageTag: 55534ae3-6818-50aa-a163-fc6dd03b02f2
+		summarizeBy: sum
+		sourceColumn: compositional_c
+
+		annotation SummarizationSetBy = Automatic
+
+	column c_permutation_5pct
+		dataType: double
+		formatString: 0.000
+		lineageTag: cca55932-99b7-545a-aa45-b1700bde4391
+		summarizeBy: sum
+		sourceColumn: c_permutation_5pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column compositional_invariance
+		dataType: string
+		lineageTag: 83fffd94-eb38-5068-9ace-9b47ae323023
+		summarizeBy: none
+		sourceColumn: compositional_invariance
+
+		annotation SummarizationSetBy = Automatic
+
+	column equal_means
+		dataType: string
+		lineageTag: 19500700-d4a6-56b7-99ae-3836e6f94d81
+		summarizeBy: none
+		sourceColumn: equal_means
+
+		annotation SummarizationSetBy = Automatic
+
+	column equal_variances
+		dataType: string
+		lineageTag: 8bf54d20-bed0-5f3e-b3f4-842906e39c80
+		summarizeBy: none
+		sourceColumn: equal_variances
+
+		annotation SummarizationSetBy = Automatic
+
+	column mean_difference
+		dataType: double
+		formatString: 0.000
+		lineageTag: 82249528-c8cc-5348-9892-cff27db0e33a
+		summarizeBy: sum
+		sourceColumn: mean_difference
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_micom = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_micom.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"construct", Text.Type}, {"compositional_c", type number}, {"c_permutation_5pct", type number}, {"compositional_invariance", Text.Type}, {"equal_means", Text.Type}, {"equal_variances", Text.Type}, {"mean_difference", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

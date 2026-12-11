@@ -1,0 +1,110 @@
+table fact_plspredict
+	lineageTag: 0d720cbd-0def-57f2-8671-4e33f43c3988
+
+	measure 'Q2 predict' = AVERAGE(fact_plspredict[q2_predict])
+		formatString: 0.000
+		lineageTag: aef4fb65-4d98-5831-96b7-6cefd1526844
+
+	measure 'RMSE PLS' = AVERAGE(fact_plspredict[rmse_pls])
+		formatString: 0.000
+		lineageTag: d0291adc-56e4-5b12-9fde-5df549627467
+
+	measure 'RMSE benchmark' = AVERAGE(fact_plspredict[rmse_lm])
+		formatString: 0.000
+		lineageTag: b933704f-5a4a-5d51-916c-3e7e276a8b89
+
+	measure 'Items where PLS beats benchmark' = CALCULATE(COUNTROWS(fact_plspredict), fact_plspredict[pls_vs_benchmark] = "PLS better") + 0
+		formatString: 0
+		lineageTag: 0bb64a3b-d266-5595-8216-d755c4777d3a
+
+	measure 'Items predicted' = COUNTROWS(fact_plspredict)
+		formatString: 0
+		lineageTag: bcc2f837-b802-59d8-b776-8d38b44e0b1d
+
+	measure 'RMSE PLS (Study 1)' = CALCULATE(AVERAGE(fact_plspredict[rmse_pls]), fact_plspredict[study] = "Study 1: digital leadership")
+		formatString: 0.000
+		lineageTag: b7b600a5-7d5c-5bb2-a994-95e6abdbcdff
+
+	measure 'RMSE benchmark (Study 1)' = CALCULATE(AVERAGE(fact_plspredict[rmse_lm]), fact_plspredict[study] = "Study 1: digital leadership")
+		formatString: 0.000
+		lineageTag: 5772cd35-f66f-5e26-ac87-09032eb41488
+
+	measure 'Study 1 items where PLS wins' = CALCULATE(COUNTROWS(fact_plspredict), fact_plspredict[pls_vs_benchmark] = "PLS better", fact_plspredict[study] = "Study 1: digital leadership") + 0
+		formatString: 0
+		lineageTag: 9795e00f-0d3c-5fbf-92cb-fad87596f761
+
+	measure 'Q2 predict (Study 2)' = CALCULATE(AVERAGE(fact_plspredict[q2_predict]), fact_plspredict[study] = "Study 2: AI manager acceptance")
+		formatString: 0.000
+		lineageTag: c78ef8f2-2f7d-55a0-9a1c-0bf61a4ec264
+
+	column study
+		dataType: string
+		lineageTag: da818acc-404e-50dd-8587-bf34bc58f404
+		summarizeBy: none
+		sourceColumn: study
+
+		annotation SummarizationSetBy = Automatic
+
+	column target
+		dataType: string
+		lineageTag: 246e0bd4-eed2-52f2-ac1c-898e93b0eb28
+		summarizeBy: none
+		sourceColumn: target
+
+		annotation SummarizationSetBy = Automatic
+
+	column item
+		dataType: string
+		lineageTag: d2a25c58-351f-5b4d-aa41-d46c10a30d83
+		summarizeBy: none
+		sourceColumn: item
+
+		annotation SummarizationSetBy = Automatic
+
+	column q2_predict
+		dataType: double
+		formatString: 0.000
+		lineageTag: c61d8811-3c78-5137-a7c7-75c841e554bb
+		summarizeBy: sum
+		sourceColumn: q2_predict
+
+		annotation SummarizationSetBy = Automatic
+
+	column rmse_pls
+		dataType: double
+		formatString: 0.000
+		lineageTag: bd629406-2d5d-528d-874e-1f73d4e34ea5
+		summarizeBy: sum
+		sourceColumn: rmse_pls
+
+		annotation SummarizationSetBy = Automatic
+
+	column rmse_lm
+		dataType: double
+		formatString: 0.000
+		lineageTag: 8d716087-6f2d-5ad0-8917-d4993532000c
+		summarizeBy: sum
+		sourceColumn: rmse_lm
+
+		annotation SummarizationSetBy = Automatic
+
+	column pls_vs_benchmark
+		dataType: string
+		lineageTag: 8e2049eb-8557-59cd-b1c6-3ae40350a8a1
+		summarizeBy: none
+		sourceColumn: pls_vs_benchmark
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_plspredict = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_plspredict.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"study", Text.Type}, {"target", Text.Type}, {"item", Text.Type}, {"q2_predict", type number}, {"rmse_pls", type number}, {"rmse_lm", type number}, {"pls_vs_benchmark", Text.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

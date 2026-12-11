@@ -1,0 +1,83 @@
+table fact_modmed
+	lineageTag: 37e4d28c-2ade-5101-96f5-f3588d7bf95e
+
+	measure 'Index of moderated mediation' = AVERAGE(fact_modmed[index_moderated_mediation])
+		formatString: +0.000;-0.000;0.000
+		lineageTag: 9af23481-1b86-5860-93a7-97eba70aee65
+
+	measure 'Index: self-efficacy route' = CALCULATE(AVERAGE(fact_modmed[index_moderated_mediation]), fact_modmed[pathway] = "AI self-efficacy")
+		formatString: +0.000;-0.000;0.000
+		lineageTag: 52f9a573-d907-5437-8b6f-522f986865c2
+
+	measure 'Index: usefulness route' = CALCULATE(AVERAGE(fact_modmed[index_moderated_mediation]), fact_modmed[pathway] = "Perceived AI usefulness")
+		formatString: +0.000;-0.000;0.000
+		lineageTag: dc210416-8f33-5c59-8339-ed14ff965434
+
+	measure 'Index: affect route' = CALCULATE(AVERAGE(fact_modmed[index_moderated_mediation]), fact_modmed[pathway] = "Activated positive affect")
+		formatString: +0.000;-0.000;0.000
+		lineageTag: 42aac6b8-9109-5e7c-a513-031a23564185
+
+	column pathway
+		dataType: string
+		lineageTag: 4ed5e186-dc79-51b1-8abf-d0616b8ea1a6
+		summarizeBy: none
+		sourceColumn: pathway
+
+		annotation SummarizationSetBy = Automatic
+
+	column index_moderated_mediation
+		dataType: double
+		formatString: 0.000
+		lineageTag: 01b508a2-60e1-557f-a08d-ab6bcbf299be
+		summarizeBy: sum
+		sourceColumn: index_moderated_mediation
+
+		annotation SummarizationSetBy = Automatic
+
+	column ci_low
+		dataType: double
+		formatString: 0.000
+		lineageTag: 51d5d6b5-d7ed-58f0-92d6-c35ec29e8423
+		summarizeBy: sum
+		sourceColumn: ci_low
+
+		annotation SummarizationSetBy = Automatic
+
+	column ci_high
+		dataType: double
+		formatString: 0.000
+		lineageTag: f01a55b0-4ec4-51c8-90af-83435c0f29a2
+		summarizeBy: sum
+		sourceColumn: ci_high
+
+		annotation SummarizationSetBy = Automatic
+
+	column interaction_path
+		dataType: double
+		formatString: 0.000
+		lineageTag: 28c557e9-9201-5752-9f1d-1f26b6bb0e28
+		summarizeBy: sum
+		sourceColumn: interaction_path
+
+		annotation SummarizationSetBy = Automatic
+
+	column significance
+		dataType: string
+		lineageTag: 480ce2b5-6c08-50f9-9522-6e86b944551f
+		summarizeBy: none
+		sourceColumn: significance
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_modmed = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_modmed.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"pathway", Text.Type}, {"index_moderated_mediation", type number}, {"ci_low", type number}, {"ci_high", type number}, {"interaction_path", type number}, {"significance", Text.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

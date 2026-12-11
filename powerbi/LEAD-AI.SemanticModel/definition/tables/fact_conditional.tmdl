@@ -1,0 +1,78 @@
+table fact_conditional
+	lineageTag: fbb1a952-8874-5be6-8e06-90bfb040f5b5
+
+	measure 'Conditional indirect effect' = AVERAGE(fact_conditional[estimate])
+		formatString: +0.000;-0.000;0.000
+		lineageTag: a79b733d-b1cc-505d-899c-0d7086a23688
+
+	measure 'Conditional CI lower' = AVERAGE(fact_conditional[ci_low])
+		formatString: +0.000;-0.000;0.000
+		lineageTag: fd565f6f-3798-5a6f-b5e4-96010ccfdad7
+
+	measure 'Conditional CI upper' = AVERAGE(fact_conditional[ci_high])
+		formatString: +0.000;-0.000;0.000
+		lineageTag: b29816d4-dff4-58f5-9611-cfdf578464ec
+
+	column pathway
+		dataType: string
+		lineageTag: dd5c06db-14f5-5d8f-8fd6-02148a743fec
+		summarizeBy: none
+		sourceColumn: pathway
+
+		annotation SummarizationSetBy = Automatic
+
+	column digital_leadership
+		dataType: string
+		lineageTag: afb6fc67-1595-5276-9f93-a2b6db0d74cc
+		summarizeBy: none
+		sourceColumn: digital_leadership
+
+		annotation SummarizationSetBy = Automatic
+
+	column estimate
+		dataType: double
+		formatString: 0.000
+		lineageTag: 00e3a2b4-11f0-5980-a102-8c6c91260f2b
+		summarizeBy: sum
+		sourceColumn: estimate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ci_low
+		dataType: double
+		formatString: 0.000
+		lineageTag: 44ebe99b-be65-5eba-a216-c51a5c7cb67d
+		summarizeBy: sum
+		sourceColumn: ci_low
+
+		annotation SummarizationSetBy = Automatic
+
+	column ci_high
+		dataType: double
+		formatString: 0.000
+		lineageTag: 908e5d19-0e83-5013-90d6-ced53c73b991
+		summarizeBy: sum
+		sourceColumn: ci_high
+
+		annotation SummarizationSetBy = Automatic
+
+	column significance
+		dataType: string
+		lineageTag: ec19a18d-9fb8-54af-b6a4-a9304aa9f989
+		summarizeBy: none
+		sourceColumn: significance
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_conditional = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_conditional.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"pathway", Text.Type}, {"digital_leadership", Text.Type}, {"estimate", type number}, {"ci_low", type number}, {"ci_high", type number}, {"significance", Text.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

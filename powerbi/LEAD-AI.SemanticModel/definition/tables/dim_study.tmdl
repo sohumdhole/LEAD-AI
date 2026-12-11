@@ -1,0 +1,101 @@
+table dim_study
+	lineageTag: 0c379f9d-99a2-5746-af98-45fba59d0e3e
+
+	measure 'Respondents (Study 1)' = CALCULATE(SUM(dim_study[respondents]), dim_study[study] = "Study 1: digital leadership")
+		formatString: 0
+		lineageTag: 967b5921-9e8b-5112-a466-f7c8851e84e2
+
+	measure 'Respondents (Study 2)' = CALCULATE(SUM(dim_study[respondents]), dim_study[study] = "Study 2: AI manager acceptance")
+		formatString: 0
+		lineageTag: 32477cab-1d7a-5489-8d60-aee78d87afca
+
+	measure 'R2 job crafting' = CALCULATE(MAX(dim_study[r2_main]), dim_study[study] = "Study 1: digital leadership")
+		formatString: 0.0%
+		lineageTag: b588f66a-bd0a-54fa-b4cc-e41c79f4c34c
+
+	measure 'R2 intention' = CALCULATE(MAX(dim_study[r2_main]), dim_study[study] = "Study 2: AI manager acceptance")
+		formatString: 0.0%
+		lineageTag: 6c6314d3-41ac-5418-a592-ac5760a7419c
+
+	measure 'R2 use' = CALCULATE(MAX(dim_study[r2_secondary]), dim_study[study] = "Study 2: AI manager acceptance")
+		formatString: 0.0%
+		lineageTag: 5245c2e0-4d0f-5e68-8de2-80771b539cac
+
+	column study
+		dataType: string
+		lineageTag: 9f4eda88-c5bf-5d9c-a08f-e963a04b9496
+		summarizeBy: none
+		sourceColumn: study
+
+		annotation SummarizationSetBy = Automatic
+
+	column question
+		dataType: string
+		lineageTag: 0671a846-9fcc-5e90-801d-f1be529ca2b2
+		summarizeBy: none
+		sourceColumn: question
+
+		annotation SummarizationSetBy = Automatic
+
+	column respondents
+		dataType: int64
+		lineageTag: 7d137a8b-bdca-5a2c-a6a4-41aaab6a401a
+		summarizeBy: none
+		sourceColumn: respondents
+
+		annotation SummarizationSetBy = Automatic
+
+	column dataset_doi
+		dataType: string
+		lineageTag: bee5244a-4618-5f22-9d9c-63e99a2b3d8d
+		summarizeBy: none
+		sourceColumn: dataset_doi
+
+		annotation SummarizationSetBy = Automatic
+
+	column licence
+		dataType: string
+		lineageTag: 8993d576-0a48-594c-b7e2-71e5bf6394a0
+		summarizeBy: none
+		sourceColumn: licence
+
+		annotation SummarizationSetBy = Automatic
+
+	column r2_main
+		dataType: double
+		formatString: 0.000
+		lineageTag: ec93dbed-02b2-5749-99c6-6310b5659c29
+		summarizeBy: sum
+		sourceColumn: r2_main
+
+		annotation SummarizationSetBy = Automatic
+
+	column r2_secondary
+		dataType: double
+		formatString: 0.000
+		lineageTag: 0c125034-07b8-5418-8d52-a435d90c30c0
+		summarizeBy: sum
+		sourceColumn: r2_secondary
+
+		annotation SummarizationSetBy = Automatic
+
+	column main_outcome
+		dataType: string
+		lineageTag: 31419719-11d2-5f9d-a800-f479cf6254cb
+		summarizeBy: none
+		sourceColumn: main_outcome
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_study = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_study.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"study", Text.Type}, {"question", Text.Type}, {"respondents", Int64.Type}, {"dataset_doi", Text.Type}, {"licence", Text.Type}, {"r2_main", type number}, {"r2_secondary", type number}, {"main_outcome", Text.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
